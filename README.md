@@ -39,3 +39,9 @@ Danach im Browser unter `http://localhost:3000` öffnen.
 npm run lint
 npm run build
 ```
+
+## GitHub Pages Deployment
+
+Das Projekt enthält einen fertigen GitHub-Actions-Workflow (`.github/workflows/deploy.yml`).
+1. In GitHub unter **Settings → Pages → Build and deployment → Source** auf **GitHub Actions** stellen.
+2. Nach jedem Push auf `main` wird UNO UNIVERSE automatisch gebaut und unter `https://niemand-nxs.github.io/UNO-UNIVERSE/` veröffentlicht.
