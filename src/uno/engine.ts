@@ -552,7 +552,7 @@ function triggerChaosEvent(state: GameState) {
     {
       title: 'FARBENSTURM!',
       description: 'Die aktive Farbe ändert sich zufällig!',
-      icon: '🎨',
+      icon: 'COLOR',
       color: '#ec4899',
       apply: () => {
         const colors = getSideColors(state.side);
@@ -563,7 +563,7 @@ function triggerChaosEvent(state: GameState) {
     {
       title: 'KARTE FÜR ALLE!',
       description: 'Jeder Spieler zieht sofort 1 Karte.',
-      icon: '🃏',
+      icon: 'DRAW',
       color: '#f59e0b',
       apply: () => {
         for (const p of state.players) {
@@ -578,7 +578,7 @@ function triggerChaosEvent(state: GameState) {
     {
       title: 'RICHTUNGS-SCHOCK!',
       description: 'Spielrichtung wird umgekehrt!',
-      icon: '🔄',
+      icon: 'DIR',
       color: '#8b5cf6',
       apply: () => {
         state.direction = state.direction === 1 ? -1 : 1;
@@ -588,7 +588,7 @@ function triggerChaosEvent(state: GameState) {
     {
       title: 'HAND-KARUSSELL!',
       description: 'Alle Hände rotieren eine Position weiter!',
-      icon: '♻️',
+      icon: 'SWAP',
       color: '#06b6d4',
       apply: () => {
         const active = activePlayerIndices(state);
@@ -733,8 +733,8 @@ export function playCard(rawState: GameState, playerId: string, cardId: string, 
   if (opts.isLocalHuman) state.localStats.cardsPlayed++;
 
   if (opts.isJumpIn) {
-    state.log.push(logEntry(`⚡ ${player.name} springt mit ${COLOR_LABELS_DE[face.color]} ${getCardDisplayLabel(face.value)} dazwischen!`, 'play', '#facc15'));
-    setBanner(state, 'JUMP-IN!', `${player.name} dazwischen!`, '#facc15');
+    state.log.push(logEntry(`Jump-In: ${player.name} springt mit ${COLOR_LABELS_DE[face.color]} ${getCardDisplayLabel(face.value)} dazwischen!`, 'play', '#facc15'));
+    setBanner(state, 'JUMP-IN', `${player.name} dazwischen!`, '#facc15');
   }
 
   // Update active color

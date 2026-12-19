@@ -3,6 +3,7 @@ import { ArrowLeft, Check, Coins, Lock } from 'lucide-react';
 import { COSMETICS, getBgThemeClass } from '../cosmetics';
 import { CosmeticItem, PlayerProfile } from '../types';
 import { CardBack, UnoCard } from './UnoCard';
+import { AvatarBadge } from './AvatarBadge';
 
 interface CollectionViewProps {
   profile: PlayerProfile;
@@ -130,9 +131,7 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
                     <div className={`w-44 h-24 rounded-2xl bg-gradient-to-br ${item.previewClass} border border-white/20 shadow-inner`} />
                   )}
                   {item.category === 'profileFrame' && (
-                    <div className={`w-20 h-20 rounded-full bg-slate-800 flex items-center justify-center text-4xl ring-4 ${item.previewClass}`}>
-                      {profile.avatar}
-                    </div>
+                    <AvatarBadge avatar={profile.avatar} frame={item.id} size="xl" />
                   )}
                   {item.category === 'title' && (
                     <div className="px-5 py-2.5 rounded-2xl bg-white/10 border border-white/20 font-black text-lg text-amber-300">

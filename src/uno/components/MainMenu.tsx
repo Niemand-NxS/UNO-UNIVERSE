@@ -1,19 +1,20 @@
 import React from 'react';
 import {
+  ArrowUpRight,
   Coins,
   Layers,
   Play,
   Settings,
   ShoppingBag,
   Sliders,
-  Sparkles,
   Trophy,
   User,
   Users,
 } from 'lucide-react';
 import { AppScreen, PlayerProfile, RoomState } from '../types';
-import { getBgThemeClass, getCosmetic, getFrameClass } from '../cosmetics';
+import { getBgThemeClass, getCosmetic } from '../cosmetics';
 import { UnoCard } from './UnoCard';
+import { AvatarBadge } from './AvatarBadge';
 import { xpForNextLevel } from '../storage';
 
 interface MainMenuProps {
@@ -48,201 +49,230 @@ export const MainMenu: React.FC<MainMenuProps> = ({
     label: string;
     desc: string;
     icon: React.ReactNode;
-    accent: string;
+    accentBar: string;
   }[] = [
     {
       screen: 'modes',
       label: 'Spielmodi',
       desc: '11 Varianten von Classic bis No Mercy',
-      icon: <Layers className="w-6 h-6" />,
-      accent: 'from-rose-500/20 to-amber-500/10 border-rose-400/30 hover:border-rose-400/70 text-rose-300',
+      icon: <Layers className="w-5 h-5" />,
+      accentBar: 'bg-rose-500',
     },
     {
       screen: 'multiplayer',
       label: 'Multiplayer',
       desc: 'Private Räume, Codes, Lobbys & Bots',
-      icon: <Users className="w-6 h-6" />,
-      accent: 'from-cyan-500/20 to-blue-500/10 border-cyan-400/30 hover:border-cyan-400/70 text-cyan-300',
+      icon: <Users className="w-5 h-5" />,
+      accentBar: 'bg-cyan-400',
     },
     {
       screen: 'custom',
       label: 'Custom Game',
       desc: 'Eigene Regeln erstellen & teilen',
-      icon: <Sliders className="w-6 h-6" />,
-      accent: 'from-violet-500/20 to-fuchsia-500/10 border-violet-400/30 hover:border-violet-400/70 text-violet-300',
+      icon: <Sliders className="w-5 h-5" />,
+      accentBar: 'bg-violet-400',
     },
     {
       screen: 'collection',
       label: 'Sammlung',
       desc: 'Kartenrückseiten, Designs & Tische',
-      icon: <ShoppingBag className="w-6 h-6" />,
-      accent: 'from-amber-500/20 to-yellow-500/10 border-amber-400/30 hover:border-amber-400/70 text-amber-300',
+      icon: <ShoppingBag className="w-5 h-5" />,
+      accentBar: 'bg-amber-400',
     },
     {
       screen: 'profile',
       label: 'Profil',
       desc: 'Statistiken, Rekorde & Historie',
-      icon: <User className="w-6 h-6" />,
-      accent: 'from-emerald-500/20 to-teal-500/10 border-emerald-400/30 hover:border-emerald-400/70 text-emerald-300',
+      icon: <User className="w-5 h-5" />,
+      accentBar: 'bg-emerald-400',
     },
     {
       screen: 'settings',
       label: 'Einstellungen',
       desc: 'Audio, Tempo & Spielhilfen',
-      icon: <Settings className="w-6 h-6" />,
-      accent: 'from-slate-500/20 to-zinc-500/10 border-white/20 hover:border-white/50 text-slate-200',
+      icon: <Settings className="w-5 h-5" />,
+      accentBar: 'bg-zinc-400',
     },
   ];
 
   return (
     <div
-      className={`min-h-screen w-full bg-gradient-to-br ${getBgThemeClass(profile.equipped.bgTheme)} text-white relative overflow-hidden flex flex-col`}
+      className={`min-h-screen w-full bg-gradient-to-br ${getBgThemeClass(
+        profile.equipped.bgTheme
+      )} text-zinc-100 relative overflow-hidden flex flex-col`}
     >
-      {/* Ambient colorful glow orbs */}
-      <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-red-600/20 blur-3xl" />
-      <div className="pointer-events-none absolute top-1/4 -right-24 w-96 h-96 rounded-full bg-blue-600/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-28 left-1/3 w-[500px] h-96 rounded-full bg-amber-500/15 blur-3xl" />
+      {/* Subtle architectural grid overlay */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.04]"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+        }}
+      />
+      <div className="pointer-events-none absolute -top-40 right-[-10%] w-[520px] h-[520px] rounded-full bg-red-600/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-40 left-[-10%] w-[480px] h-[480px] rounded-full bg-amber-500/8 blur-[120px]" />
 
-      {/* Top Bar */}
-      <header className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 flex items-center justify-between gap-4">
-        <button
-          onClick={() => onNavigate('profile')}
-          className="flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl px-3.5 py-2 transition backdrop-blur-md cursor-pointer"
-        >
-          <div
-            className={`w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-xl ring-2 ${getFrameClass(
-              profile.equipped.profileFrame
-            )}`}
-          >
-            {profile.avatar}
-          </div>
-          <div className="text-left">
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-sm">{profile.name}</span>
-              <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300">
-                Lv.{profile.level}
-              </span>
-            </div>
-            <div className="flex items-center gap-2 mt-0.5">
-              <span className="text-[11px] text-white/60">{titleName}</span>
-              <div className="w-16 h-1.5 rounded-full bg-white/10 overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-amber-400 to-rose-400" style={{ width: `${xpPct}%` }} />
-              </div>
-            </div>
-          </div>
-        </button>
+      {/* Top Navigation Header */}
+      <header className="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pt-6 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_12px_rgba(239,68,68,0.8)]" />
+          <span className="text-xs font-black tracking-[0.26em] uppercase text-zinc-300">
+            UNO UNIVERSE
+          </span>
+        </div>
 
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => onNavigate('profile')}
-            className="hidden sm:flex items-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-3 py-2 text-sm font-semibold text-emerald-300 cursor-pointer"
+            className="hidden sm:flex items-center gap-1.5 bg-zinc-900/80 hover:bg-zinc-800 border border-white/10 rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-200 tabular-nums cursor-pointer transition"
           >
-            <Trophy className="w-4 h-4" />
+            <Trophy className="w-3.5 h-3.5 text-emerald-400" />
             {profile.stats.wins} Siege
           </button>
           <button
             onClick={() => onNavigate('collection')}
-            className="flex items-center gap-1.5 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 rounded-xl px-3.5 py-2 text-sm font-bold text-amber-300 cursor-pointer"
+            className="flex items-center gap-1.5 bg-zinc-900/80 hover:bg-zinc-800 border border-amber-400/25 rounded-lg px-3 py-1.5 text-xs font-bold text-amber-300 tabular-nums cursor-pointer transition"
           >
-            <Coins className="w-4 h-4" />
+            <Coins className="w-3.5 h-3.5" />
             {profile.coins}
+          </button>
+          <button
+            onClick={() => onNavigate('profile')}
+            className="flex items-center gap-2.5 bg-zinc-900/80 hover:bg-zinc-800 border border-white/10 rounded-xl pl-1.5 pr-3 py-1 cursor-pointer transition"
+          >
+            <AvatarBadge
+              avatar={profile.avatar}
+              frame={profile.equipped.profileFrame}
+              size="xs"
+            />
+            <div className="text-left leading-tight">
+              <div className="flex items-center gap-1.5">
+                <span className="font-bold text-xs text-white">{profile.name}</span>
+                <span className="text-[10px] font-bold text-amber-300 tabular-nums">
+                  Lv.{profile.level}
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 mt-0.5">
+                <span className="text-[10px] text-zinc-400">{titleName}</span>
+                <div className="w-12 h-1 rounded-full bg-white/10 overflow-hidden">
+                  <div
+                    className="h-full bg-amber-400"
+                    style={{ width: `${xpPct}%` }}
+                  />
+                </div>
+              </div>
+            </div>
           </button>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col items-center justify-center">
-        {/* Reconnect banner if active room exists */}
+      <main className="relative z-10 flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-10 flex flex-col justify-center gap-10">
         {activeRoom && activeRoom.status === 'playing' && (
-          <div className="w-full max-w-xl mb-6 bg-cyan-500/15 border border-cyan-400/40 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 backdrop-blur-md">
+          <div className="w-full bg-cyan-950/40 border border-cyan-400/30 rounded-xl px-4 py-3 flex items-center justify-between gap-3">
             <div>
-              <div className="font-bold text-cyan-200 text-sm">Laufende Partie gefunden</div>
-              <div className="text-xs text-white/70">Raum {activeRoom.code} • {activeRoom.name}</div>
+              <div className="font-bold text-cyan-200 text-xs uppercase tracking-wider">
+                Laufende Partie gefunden
+              </div>
+              <div className="text-xs text-zinc-400 mt-0.5">
+                Raum {activeRoom.code} &middot; {activeRoom.name}
+              </div>
             </div>
             <button
               onClick={onReconnect}
-              className="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm cursor-pointer transition"
+              className="px-4 py-2 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-zinc-950 font-bold text-xs uppercase tracking-wide cursor-pointer transition"
             >
-              Weiter
+              Fortsetzen
             </button>
           </div>
         )}
 
-        {/* Hero Title & Floating Card Fan */}
-        <div className="flex flex-col items-center text-center mb-8">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wider uppercase text-amber-300 mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
-            The Ultimate UNO Collection
-          </div>
-          <h1 className="text-5xl sm:text-7xl font-black tracking-tight leading-none bg-gradient-to-r from-red-400 via-amber-300 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_6px_30px_rgba(251,191,36,0.2)]">
-            UNO UNIVERSE
-          </h1>
-          <p className="mt-3 text-white/70 max-w-xl text-sm sm:text-base">
-            11 explosive Spielmodi, eigener Regel-Editor, Multiplayer-Lobbys, smarte Bots und sammelbare Designs – alles an einem Ort.
-          </p>
+        {/* Asymmetric Editorial Hero */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 flex flex-col items-start">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-300 mb-5">
+              Edition 2026 &middot; 11 Spielmodi
+            </div>
+            <h1 className="text-5xl sm:text-7xl font-black tracking-[-0.04em] leading-[0.95] text-white">
+              UNO
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-amber-400 to-amber-200">
+                UNIVERSE
+              </span>
+            </h1>
+            <p className="mt-5 text-zinc-400 max-w-lg text-sm sm:text-base leading-relaxed">
+              Klassische Partien, Flip, No Mercy, All Wild und eigene Regelwerke in einer
+              präzisen, schnellen Oberfläche. Gegen Bots, Freunde oder in öffentlichen Lobbys.
+            </p>
 
-          {/* Animated Fanned Card Showcase */}
-          <div className="flex items-center justify-center mt-6 mb-7 h-32 sm:h-36">
-            {SHOWCASE_CARDS.map((card, i) => {
-              const angle = (i - 2) * 11;
-              const offsetY = Math.abs(i - 2) * 7;
-              return (
-                <div
-                  key={card.id}
-                  style={{
-                    transform: `rotate(${angle}deg) translateY(${offsetY}px)`,
-                    marginLeft: i === 0 ? 0 : -22,
-                  }}
-                  className="transition-transform duration-300 hover:-translate-y-4 hover:scale-110 hover:z-20"
-                >
-                  <UnoCard
-                    card={card}
-                    size="sm"
-                    cardDesign={profile.equipped.cardDesign}
-                    className="sm:w-[76px] sm:h-[112px] shadow-2xl"
-                  />
-                </div>
-              );
-            })}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <button
+                onClick={onQuickPlay}
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-white hover:bg-amber-300 text-zinc-950 font-black text-sm tracking-wide uppercase transition cursor-pointer shadow-[0_8px_30px_rgba(255,255,255,0.12)]"
+              >
+                <Play className="w-4 h-4 fill-zinc-950" />
+                Jetzt spielen
+              </button>
+              <button
+                onClick={() => onNavigate('modes')}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-white/15 text-zinc-100 font-bold text-sm transition cursor-pointer"
+              >
+                Alle Modi
+                <ArrowUpRight className="w-4 h-4 text-zinc-400" />
+              </button>
+            </div>
           </div>
 
-          {/* Primary Play Button */}
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <button
-              onClick={onQuickPlay}
-              className="group relative inline-flex items-center gap-3 px-9 py-4 rounded-2xl bg-gradient-to-r from-red-500 via-amber-500 to-orange-500 hover:from-red-400 hover:to-amber-400 text-slate-950 font-black text-lg tracking-wide shadow-[0_10px_35px_rgba(249,115,22,0.45)] transition transform hover:scale-105 active:scale-95 cursor-pointer"
-            >
-              <Play className="w-6 h-6 fill-slate-950" />
-              JETZT SPIELEN
-            </button>
-            <button
-              onClick={() => onNavigate('modes')}
-              className="inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-base transition cursor-pointer"
-            >
-              <Layers className="w-5 h-5" />
-              Modi wählen
-            </button>
+          {/* Fanned Card Display */}
+          <div className="lg:col-span-5 flex items-center justify-center lg:justify-end h-44 sm:h-52">
+            <div className="flex items-center">
+              {SHOWCASE_CARDS.map((card, i) => {
+                const angle = (i - 2) * 10;
+                const offsetY = Math.abs(i - 2) * 8;
+                return (
+                  <div
+                    key={card.id}
+                    style={{
+                      transform: `rotate(${angle}deg) translateY(${offsetY}px)`,
+                      marginLeft: i === 0 ? 0 : -28,
+                    }}
+                    className="transition-transform duration-300 hover:-translate-y-5 hover:scale-110 hover:z-20"
+                  >
+                    <UnoCard
+                      card={card}
+                      size="md"
+                      cardDesign={profile.equipped.cardDesign}
+                      className="shadow-[0_20px_50px_rgba(0,0,0,0.65)]"
+                    />
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        </section>
 
-        {/* Navigation Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 w-full max-w-4xl">
+        {/* Structured Navigation Grid */}
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {menuItems.map((item) => (
             <button
               key={item.screen}
               onClick={() => onNavigate(item.screen)}
-              className={`group flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-br border backdrop-blur-md text-left transition transform hover:-translate-y-0.5 cursor-pointer ${item.accent}`}
+              className="group relative overflow-hidden flex items-start gap-4 p-4 rounded-xl bg-zinc-900/65 hover:bg-zinc-900 border border-white/[0.08] hover:border-white/25 text-left transition cursor-pointer backdrop-blur-md"
             >
-              <div className="p-3 rounded-xl bg-black/25 group-hover:scale-110 transition">
+              <div className={`absolute top-0 left-0 right-0 h-[2px] ${item.accentBar} opacity-70 group-hover:opacity-100 transition`} />
+              <div className="p-2.5 rounded-lg bg-white/[0.05] text-zinc-200 group-hover:text-white transition">
                 {item.icon}
               </div>
-              <div>
-                <div className="font-bold text-white text-base">{item.label}</div>
-                <div className="text-xs text-white/65 mt-0.5">{item.desc}</div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-white text-sm tracking-tight">{item.label}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
+                </div>
+                <div className="text-xs text-zinc-400 mt-1 leading-snug">{item.desc}</div>
               </div>
             </button>
           ))}
-        </div>
+        </section>
       </main>
     </div>
   );

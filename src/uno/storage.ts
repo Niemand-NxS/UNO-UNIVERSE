@@ -18,7 +18,7 @@ export function createDefaultProfile(): PlayerProfile {
   return {
     id: `player_${Math.random().toString(36).slice(2, 9)}`,
     name: 'Spieler',
-    avatar: '😎',
+    avatar: 'crown',
     level: 1,
     xp: 0,
     coins: 250,
@@ -77,9 +77,12 @@ export function loadProfile(): PlayerProfile {
     if (!raw) return createDefaultProfile();
     const parsed = JSON.parse(raw) as Partial<PlayerProfile>;
     const def = createDefaultProfile();
+    const safeAvatar =
+      parsed.avatar && /^[a-z]+$/.test(parsed.avatar) ? parsed.avatar : def.avatar;
     return {
       ...def,
       ...parsed,
+      avatar: safeAvatar,
       equipped: { ...def.equipped, ...(parsed.equipped ?? {}) },
       stats: { ...def.stats, ...(parsed.stats ?? {}) },
       unlockedCosmetics: Array.isArray(parsed.unlockedCosmetics)

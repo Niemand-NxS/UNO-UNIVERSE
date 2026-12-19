@@ -186,8 +186,8 @@ export function getSimulatedPublicLobbies(): RoomState[] {
       status: 'waiting',
       createdAt: now - 120000,
       players: [
-        { id: 'sim_1', name: 'Lukas', avatar: '🔥', frame: 'frame_gold', isBot: true, difficulty: 'hard', isHost: true, ready: true, connected: true },
-        { id: 'sim_2', name: 'Mia', avatar: '🌙', frame: 'frame_cyan', isBot: true, difficulty: 'normal', isHost: false, ready: true, connected: true },
+        { id: 'sim_1', name: 'Lukas', avatar: 'flame', frame: 'frame_gold', isBot: true, difficulty: 'hard', isHost: true, ready: true, connected: true },
+        { id: 'sim_2', name: 'Mia', avatar: 'orbit', frame: 'frame_cyan', isBot: true, difficulty: 'normal', isHost: false, ready: true, connected: true },
       ],
       chat: [],
     },
@@ -201,9 +201,9 @@ export function getSimulatedPublicLobbies(): RoomState[] {
       status: 'waiting',
       createdAt: now - 240000,
       players: [
-        { id: 'sim_3', name: 'Kaito', avatar: '🐉', frame: 'frame_flame', isBot: true, difficulty: 'expert', isHost: true, ready: true, connected: true },
-        { id: 'sim_4', name: 'Elena', avatar: '⚡', frame: 'frame_bronze', isBot: true, difficulty: 'hard', isHost: false, ready: true, connected: true },
-        { id: 'sim_5', name: 'Timo', avatar: '🎲', frame: 'frame_default', isBot: true, difficulty: 'normal', isHost: false, ready: true, connected: true },
+        { id: 'sim_3', name: 'Kaito', avatar: 'swords', frame: 'frame_flame', isBot: true, difficulty: 'expert', isHost: true, ready: true, connected: true },
+        { id: 'sim_4', name: 'Elena', avatar: 'zap', frame: 'frame_bronze', isBot: true, difficulty: 'hard', isHost: false, ready: true, connected: true },
+        { id: 'sim_5', name: 'Timo', avatar: 'hexagon', frame: 'frame_default', isBot: true, difficulty: 'normal', isHost: false, ready: true, connected: true },
       ],
       chat: [],
     },
@@ -217,7 +217,7 @@ export function getSimulatedPublicLobbies(): RoomState[] {
       status: 'waiting',
       createdAt: now - 60000,
       players: [
-        { id: 'sim_6', name: 'Sofia', avatar: '💎', frame: 'frame_cyan', isBot: true, difficulty: 'normal', isHost: true, ready: true, connected: true },
+        { id: 'sim_6', name: 'Sofia', avatar: 'diamond', frame: 'frame_cyan', isBot: true, difficulty: 'normal', isHost: true, ready: true, connected: true },
       ],
       chat: [],
     },
@@ -231,8 +231,8 @@ export function getSimulatedPublicLobbies(): RoomState[] {
       status: 'waiting',
       createdAt: now - 90000,
       players: [
-        { id: 'sim_7', name: 'Jonas', avatar: '🚀', frame: 'frame_gold', isBot: true, difficulty: 'hard', isHost: true, ready: true, connected: true },
-        { id: 'sim_8', name: 'Nora', avatar: '🦊', frame: 'frame_default', isBot: true, difficulty: 'normal', isHost: false, ready: true, connected: true },
+        { id: 'sim_7', name: 'Jonas', avatar: 'crown', frame: 'frame_gold', isBot: true, difficulty: 'hard', isHost: true, ready: true, connected: true },
+        { id: 'sim_8', name: 'Nora', avatar: 'compass', frame: 'frame_default', isBot: true, difficulty: 'normal', isHost: false, ready: true, connected: true },
       ],
       chat: [],
     },

@@ -31,9 +31,10 @@ import {
 } from '../engine';
 import { decideBotMove } from '../bot';
 import { sound } from '../audio';
-import { EMOTES, getBgThemeClass, getFrameClass, getTableThemeClass } from '../cosmetics';
+import { EMOTES, getTableThemeClass } from '../cosmetics';
 import { Card, CardColor, GameSettings, GameState, PlayerProfile } from '../types';
 import { CardBack, UnoCard } from './UnoCard';
+import { AvatarBadge } from './AvatarBadge';
 
 interface GameTableProps {
   initialState: GameState;
@@ -405,19 +406,13 @@ export const GameTable: React.FC<GameTableProps> = ({
             >
               {/* Emote Bubble */}
               {showBubble && (
-                <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-full bg-white text-xl shadow-lg animate-bounce z-30">
+                <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-md bg-white text-zinc-950 text-[10px] font-black uppercase tracking-wider shadow-lg z-30">
                   {bubble.emote}
                 </div>
               )}
 
               <div className="relative">
-                <div
-                  className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-800 flex items-center justify-center text-xl ring-2 ${getFrameClass(
-                    opp.frame
-                  )}`}
-                >
-                  {opp.avatar}
-                </div>
+                <AvatarBadge avatar={opp.avatar} frame={opp.frame} size="md" />
                 {opp.team && (
                   <span
                     className={`absolute -bottom-1 -right-1 text-[9px] font-black px-1.5 py-0.5 rounded-full ${
@@ -625,7 +620,7 @@ export const GameTable: React.FC<GameTableProps> = ({
           </div>
 
           {showMyEmote && (
-            <div className="px-2.5 py-1 rounded-full bg-white text-xl shadow animate-bounce">
+            <div className="px-2.5 py-1 rounded-md bg-white text-zinc-950 text-[11px] font-black uppercase tracking-wider shadow">
               {myEmote.emote}
             </div>
           )}
@@ -642,9 +637,10 @@ export const GameTable: React.FC<GameTableProps> = ({
           {jumpInCard && !isMyTurn && (
             <button
               onClick={() => handleCardClick(jumpInCard)}
-              className="px-4 py-1.5 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs animate-pulse cursor-pointer shadow-lg"
+              className="inline-flex items-center gap-1 px-4 py-1.5 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs uppercase tracking-wider cursor-pointer shadow-lg"
             >
-              ⚡ JUMP-IN!
+              <Zap className="w-3.5 h-3.5 fill-slate-950" />
+              Jump-In
             </button>
           )}
 
@@ -664,20 +660,20 @@ export const GameTable: React.FC<GameTableProps> = ({
             <button
               onClick={() => setShowEmotes((v) => !v)}
               className="p-2 rounded-full bg-black/40 hover:bg-black/60 border border-white/15 text-white cursor-pointer"
-              title="Emotes"
+              title="Reaktionen"
             >
               <Smile className="w-4 h-4" />
             </button>
             {showEmotes && (
-              <div className="absolute bottom-11 right-0 flex items-center gap-1 p-2 rounded-2xl bg-slate-900/95 border border-white/20 shadow-2xl z-40">
+              <div className="absolute bottom-11 right-0 grid grid-cols-4 gap-1.5 p-2 rounded-xl bg-zinc-900/95 border border-white/15 shadow-2xl z-40 w-64">
                 {EMOTES.map((em) => (
                   <button
                     key={em.id}
-                    onClick={() => handleSendEmote(em.emoji)}
+                    onClick={() => handleSendEmote(em.short)}
                     title={em.label}
-                    className="w-9 h-9 rounded-xl hover:bg-white/15 text-xl flex items-center justify-center cursor-pointer transition hover:scale-125"
+                    className={`px-2 py-1.5 rounded-lg border text-[10px] font-black tracking-wider cursor-pointer transition hover:brightness-125 ${em.color}`}
                   >
-                    {em.emoji}
+                    {em.short}
                   </button>
                 ))}
               </div>
@@ -814,7 +810,7 @@ export const GameTable: React.FC<GameTableProps> = ({
                     onClick={() => handleChooseTarget(opp.id)}
                     className="flex items-center gap-3 p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 hover:border-amber-300 cursor-pointer transition text-left"
                   >
-                    <span className="text-2xl">{opp.avatar}</span>
+                    <AvatarBadge avatar={opp.avatar} frame={opp.frame} size="sm" />
                     <div>
                       <div className="font-bold text-sm">{opp.name}</div>
                       <div className="text-xs text-white/60">{opp.hand.length} Karten</div>

@@ -77,7 +77,7 @@ function cornerText(value: CardValue): string {
     case 'flip': return '↻';
     case 'discard_all': return '⇓';
     case 'swap_hands': return '⇄';
-    case 'chaos_event': return '⚡';
+    case 'chaos_event': return 'CH';
     default: return value;
   }
 }

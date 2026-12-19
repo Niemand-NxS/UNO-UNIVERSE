@@ -11,9 +11,10 @@ import {
   UserPlus,
 } from 'lucide-react';
 import { GAME_MODES, getModeMeta } from '../modes';
-import { getBgThemeClass, getFrameClass } from '../cosmetics';
+import { getBgThemeClass } from '../cosmetics';
 import { createBotLobbyPlayer } from '../multiplayer';
 import { BotDifficulty, GameModeId, PlayerProfile, RoomState } from '../types';
+import { AvatarBadge } from './AvatarBadge';
 
 interface LobbyViewProps {
   room: RoomState;
@@ -179,13 +180,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                     className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/5 border border-white/10"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div
-                        className={`w-11 h-11 rounded-full bg-slate-800 flex items-center justify-center text-xl ring-2 shrink-0 ${getFrameClass(
-                          p.frame
-                        )}`}
-                      >
-                        {p.avatar}
-                      </div>
+                      <AvatarBadge avatar={p.avatar} frame={p.frame} size="md" />
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
                           <span className="font-bold text-sm truncate">{p.name}</span>

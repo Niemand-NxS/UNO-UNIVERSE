@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Award, Flame, Trophy } from 'lucide-react';
-import { AVATARS, getBgThemeClass, getCosmetic, getFrameClass } from '../cosmetics';
+import { AVATAR_DEFS, getBgThemeClass, getCosmetic } from '../cosmetics';
 import { GAME_MODES } from '../modes';
 import { xpForNextLevel } from '../storage';
 import { PlayerProfile } from '../types';
+import { AvatarBadge } from './AvatarBadge';
 
 interface ProfileViewProps {
   profile: PlayerProfile;
@@ -52,13 +53,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         {/* Profile Identity Card */}
         <div className="p-6 rounded-3xl bg-slate-900/75 border border-white/10 backdrop-blur-md mb-6">
           <div className="flex flex-col sm:flex-row items-center gap-5">
-            <div
-              className={`w-20 h-20 rounded-full bg-slate-800 flex items-center justify-center text-4xl ring-4 ${getFrameClass(
-                profile.equipped.profileFrame
-              )}`}
-            >
-              {profile.avatar}
-            </div>
+            <AvatarBadge avatar={profile.avatar} frame={profile.equipped.profileFrame} size="xl" />
             <div className="flex-1 w-full text-center sm:text-left">
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
                 <input
@@ -89,19 +84,20 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           </div>
 
           <div className="mt-5 pt-4 border-t border-white/10">
-            <div className="text-xs text-white/60 font-semibold mb-2">Avatar wählen</div>
-            <div className="flex flex-wrap gap-2">
-              {AVATARS.map((av) => (
+            <div className="text-xs text-white/60 font-semibold mb-2">Avatar-Symbol wählen</div>
+            <div className="flex flex-wrap gap-2.5">
+              {AVATAR_DEFS.map((av) => (
                 <button
-                  key={av}
-                  onClick={() => onUpdateProfile({ ...profile, avatar: av })}
-                  className={`w-10 h-10 rounded-xl text-xl flex items-center justify-center cursor-pointer transition ${
-                    profile.avatar === av
-                      ? 'bg-amber-400/30 ring-2 ring-amber-400 scale-110'
-                      : 'bg-white/5 hover:bg-white/15'
+                  key={av.id}
+                  onClick={() => onUpdateProfile({ ...profile, avatar: av.id })}
+                  title={av.label}
+                  className={`p-1 rounded-full cursor-pointer transition ${
+                    profile.avatar === av.id
+                      ? 'ring-2 ring-amber-400 scale-110'
+                      : 'opacity-75 hover:opacity-100'
                   }`}
                 >
-                  {av}
+                  <AvatarBadge avatar={av.id} frame="frame_default" size="sm" />
                 </button>
               ))}
             </div>
